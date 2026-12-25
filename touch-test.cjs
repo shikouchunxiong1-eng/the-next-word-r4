@@ -1,0 +1,35 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ try{
+ const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message.slice(0,120)))
+ await p.goto(process.argv[2]||'http://127.0.0.1:8961/')
+ await p.context().setOffline(true)
+ await p.tap('#preview')
+ await p.waitForSelector('.tablet .wave')
+ const c=await p.context().newCDPSession(p)
+ const swipe=async(x,delta)=>{
+  for(let i=0;i<=10;i++)await c.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[{x:x+delta*i/10,y:420}]})
+  await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  await p.waitForTimeout(320)
+ }
+ await swipe(280,-200)
+ assert.equal(await p.evaluate(()=>group),1)
+ await swipe(80,200)
+ assert.equal(await p.evaluate(()=>group),0)
+ await p.tap('#returnShelfBtn')
+ await p.tap('#petCat')
+ await p.tap('#deskGuideButton')
+ await p.locator('.book-choice').nth(3).tap()
+ await p.tap('#language')
+ assert.equal(await p.locator('#pageSection').innerText(),'04 / 隐瞒')
+ assert.equal(await p.locator('.folio-turn').count(),0)
+ assert.equal(await p.locator('#leftPage').isVisible(),false)
+ assert.equal(await p.locator('#next').isVisible(),true)
+ assert.deepEqual(errors,[])
+ console.log('Mobile swipe, language and tablet index passed with network offline')
+ } finally {await b.close()}
+})()

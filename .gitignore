@@ -1,0 +1,4 @@
+node_modules/
+/*.png
+/r4.html
+.DS_Store
