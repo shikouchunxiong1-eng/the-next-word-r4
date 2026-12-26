@@ -37,7 +37,12 @@
    put(cold?'C6':'A3',cold?134:127,cold?232:218)
  }
  const scene=make(288,162),g=scene.getContext('2d'),guide=$('guideBooks').getContext('2d')
- guide.drawImage(art.B4,10,10);guide.drawImage(art.B5,52,18)
+ function drawGuide(returned){
+  guide.clearRect(0,0,106,46)
+  guide.drawImage(art.B4,returned?1:10,10)
+  if(returned)guide.drawImage(art.home1,42,2)
+  else guide.drawImage(art.B5,52,18)
+ }
  const vols=[
     { id: 1, roman: 'I', titleEn: 'A Small Question', titleZh: '一个小问题' },
     { id: 2, roman: 'II', titleEn: 'Borrowed Words', titleZh: '借来的词句' },
@@ -185,7 +190,7 @@
  let last=-100
  function animate(t){if(t-last>=65){draw(t);last=t}requestAnimationFrame(animate)}
  window.studyRoom={
-  isAwakened:()=>cold,getVolumes:()=>vols,awakenRoom(){cold=true;layout()},restoreRoom(){cold=false;layout()},
+  drawGuide,isAwakened:()=>cold,getVolumes:()=>vols,awakenRoom(){cold=true;layout()},restoreRoom(){cold=false;layout()},
   setLanguage(l){lang=l;cat.setAttribute('aria-label',l==='en'?(cold?'Pet the robot cat':'Pet the tabby'):(cold?'摸摸机械猫':'摸摸橘猫'));layout()},
   setCoffeeDrink(d){coffee=d},setTimeState(o){progress=o.progress},
   setBookOpen(v){open=v;cat.hidden=intro.hidden=v;hover=null;layout()}

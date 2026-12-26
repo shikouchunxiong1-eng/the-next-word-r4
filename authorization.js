@@ -352,64 +352,63 @@ function updateMusicBarUI() {
 }
 
 function renderDeskGuide() {
+  const cold = window.studyRoom.isAwakened();
+  const returned = cycle.returned && !cold;
+  window.studyRoom.drawGuide(returned);
   deskGuideButton.hidden = isBookOpen;
-  deskGuideButton.setAttribute('aria-label', window.studyRoom?.isAwakened()
+  deskGuideButton.setAttribute('aria-label', cold
     ? t('Open the archive index', '打开档案索引')
+    : returned ? t('Read the revised introduction', '重读桌上的导读')
     : t('Open the introduction on the desk', '打开桌上的作品导读'));
-  select('cyberCreditPrefix').textContent = t('Music', '音乐');
-  select('cyberCreditEdit').textContent = t('converted to MP3', '转换为 MP3');
-  select('guideKind').textContent = t('Introduction', '作品导读');
+
+  select('guideKind').textContent = returned ? t('Introduction · On returning', '作品导读 · 重返书房') : t('Introduction', '作品导读');
   select('guideTitle').textContent = t('The Next Word', '下一句话');
-  select('guidePremise').textContent = t(
-    'Planning dinner and finding the words for an apology are both things people ask of AI. What changes when the machine that helps us through the day begins to speak for us?',
-    '有人请 AI 想晚饭做什么，也有人请它想一句道歉的话。当帮我们过日子的机器开始替我们开口，会发生什么？'
-  );
-  select('guideCreditStart').textContent = t('The prompts come from ', '书中的提问取自 ');
+  select('guidePremise').textContent = returned
+    ? t('Tap the tank. The fish still swim over, but now there’s an automatic feeder. Next time you pass by, will you still stop to feed them?',
+        '你轻点鱼缸，鱼还是会游过来。这次，缸沿上多了个自动喂食器。以后路过这里，你还会停下来喂鱼吗？')
+    : t('One person asks AI how to make steamed buns. Another asks it to write a Christmas card for their mum. When you ask for help finding the next word, whose voice comes through?',
+        '有人问 AI 怎么做包子，有人请它给妈妈写一张圣诞卡。当你请 AI 帮忙想下一句话，开口说话的是谁？');
+
+  select('guideCreditStart').textContent = t(
+    'The books rearrange ' + archive.prompts.length + ' prompts from ',
+    '书中收录了 ' + archive.prompts.length + ' 条来自 ');
   select('guideCreditEnd').textContent = t(
-    ' and published sources. The books bring different people’s words together. The AI voice you encounter later is fictional.',
-    ' 数据集和公开文献。每本书都把不同人的话编排在一起。后来出现的 AI 独白是为这件作品创作的。'
-  );
-  select('guideHow').textContent = t('How to read', '怎样阅读');
-  select('guideChoose').textContent = window.studyRoom?.isAwakened()
-    ? t('Each rack area is a stage. The left rack holds I and III; the right holds II, IV and V from top to bottom. Open an archive for ten questions.',
-        '每个机柜区域对应一个阶段。左侧上、下方分别是 I 和 III，右侧从上到下是 II、IV 和 V。打开档案，阅读该阶段的十个问题。')
-    : t('Each shelf area is a stage. Left upper and lower shelves are I and III. On the right, read from top to bottom for II, IV and V. Open any book for ten questions.',
-        '每个书架区域对应一个阶段。左侧上、下方分别是 I 和 III，右侧从上到下是 II、IV 和 V。打开任意一本书，阅读该阶段的十个问题。');
-  select('guideTurn').textContent = t(
-    'Tap a page edge to turn it. You can also swipe left or right, or use the arrow keys.',
-    '点书页边缘翻页，也可以左右轻扫，或使用键盘的左右方向键。'
-  );
-  select('guideSource').textContent = t(
-    'Follow a question to its source. Return to the shelves whenever you want a different selection.',
-    '点提问可以查看原始出处。想读另一组提问，就把书放回书架，再挑一本。'
-  );
-  select('guideSecret').textContent = t('Perhaps you’ll discover a secret hidden behind these books…', '也许，你还能发现藏在这些书本背后的秘密……');
-  if (cycle) {
-    const cold = window.studyRoom.isAwakened();
-    select('guideChoose').textContent = cold
-      ? t('Open the five archives in any order. On the left are I, II and III. On the right are IV and V. Look for the blue lights.',
-          '五个档案区可以按任意顺序打开。左边是 I、II、III，右边是 IV、V。找找还亮着蓝灯的地方。')
-      : t('Pick any book. Each holds ten questions from one stage. Try a different spine each time and watch the lights in the window.',
-          '随手取一本书，里面有同一阶段的十个提问。每次试试不同的书脊，留意窗前的灯。');
-    select('guideTurn').textContent = t(
-      'Turn the page with a tap, a swipe or the arrow keys. Return a book at any time.',
-      '点页边、左右轻扫或用方向键翻页。随时可以把书放回去。');
-    select('guideSource').textContent = t(
-      'Tap a question for its source. The room remembers the pages you open until it warms up again or you reload.',
-      '点提问查看原始出处。书房会记住你翻过的页，直到房间回暖或你刷新网页。');
-    if (select('catCredit')) select('catCredit').textContent = t('Cat sounds adapted from Dan Crosby’s “Meow”', '猫叫声改编自 Dan Crosby 的《Meow》');
-    if (cold) select('guideSecret').textContent = t('Stroke the cat. Will you recognise it when the lights turn warm again?', '摸摸这只猫。等灯光重新变暖，你还认得它吗？');
-    else if (cycle.returned) select('guideSecret').textContent = t('Perhaps you prefer me this way.', '也许，你更喜欢这样的我。');
-    if (cold) select('guideHow').textContent = t('Archive index', '档案索引');
-  }
+    ', two excerpts from TechRadar and one from a court opinion. The AI’s inner voice is fictional.',
+    ' 的提问，另有两条摘自 TechRadar，一条摘自法院判决书。AI 的内心独白是为本作品创作的虚构文本。');
+  select('guideCreditsTitle').textContent = t('Sound credits', '声音来源');
+  select('catCredit').textContent = t('Cat sounds adapted from Dan Crosby’s “Meow”', '猫叫声改编自 Dan Crosby 的《Meow》');
+  select('cyberCreditPrefix').textContent = t('Server room', '机房音乐');
+  select('cyberCreditEdit').textContent = t('converted to MP3', '转换为 MP3');
+  select('guideHow').textContent = returned ? t('What came back with you?', '什么跟着你回来了？') : t('In the study', '初入书房');
+  const steps = returned ? [
+    t('Stroke the tabby. A blue pulse crosses the mat. Can you hear two electronic notes in its meow?',
+      '摸摸橘猫。留意格纹垫上掠过的蓝光，再听听猫叫里那两个熟悉的电子音。'),
+    t('A speaker has replaced the gramophone. The same notes recur in “A Light Left On”.',
+      '留声机的位置换上了音响。听听《留着的灯》，那两个音也藏在这首曲子里。'),
+    cycle.suggestedStage
+      ? t('Your last archive left a blue line beside a book in the list. Which would you pick without it?',
+          '打开书目。蓝线标出了你最后查看的档案所对应的书。如果没有这道标记，你会选哪一本？')
+      : t('Open a book you read before. Which prompts do you remember, and which do you remember in the other voice?',
+          '重读一本旧书。哪些提问你还记得？哪些读起来已经带上了另一个声音？'),
+    t('The prompts shuffle again. Put back five different books to revisit the server room.',
+      '书里的提问会重新抽取。再放回五本不同的书，就能重返机房。')
+  ] : [
+    t('Explore five stages of relying on AI, from curiosity to expression, decisions, concealment and identity. Start anywhere.',
+      '五个书区对应依赖 AI 的五个阶段，从好奇、表达、决定、隐瞒，到身份。你可以从任意一区开始。'),
+    t('Each book draws ten prompts at random from its stage. Tap the page edges, swipe or use the arrow keys. Tap a prompt for its source.',
+      '每次开书，都会从该阶段随机抽取十条提问。点页边、左右轻扫或按方向键翻页。点提问可看原文。'),
+    t('Watch the lights turn blue as you return five different books. Or turn past the last page of a book in stage V.',
+      '每放回一本不同的书，窗前就有一盏灯变蓝。放回五本，或在第五阶段任意一本书的末页再翻一次，看看会发生什么。'),
+    t('Stroke the cat, feed the fish and listen to the gramophone. If the room changes, tap the tablet. When you return, reopen this guide.',
+      '摸摸猫，喂喂鱼，听听留声机。如果房间变了，点开桌上的平板。等你回来，记得重读这本导读。')
+  ];
+  ['guideChoose', 'guideTurn', 'guideSource', 'guideSecret'].forEach((id, i) => {
+    select(id).textContent = steps[i];
+  });
   select('guideLanguage').textContent = t('中文', 'EN');
   select('guideLanguage').setAttribute('aria-label', t('切换至中文', 'Switch to English'));
-  select('guideRead').textContent = t('Choose a book →', '选择一本书 →');
-  select('guideShelves').textContent = t('Back to the shelves', '回到书架');
-  if (cycle && window.studyRoom.isAwakened()) {
-    select('guideRead').textContent = t('Choose an archive →', '选择档案 →');
-    select('guideShelves').textContent = t('Back to the racks', '返回机柜');
-  }
+  select('guideRead').textContent = t('Open the book list →', '打开书目 →');
+  select('guideShelves').textContent = t('Back to the study', '回到书房');
 }
 
 function renderInterface() {
@@ -425,7 +424,7 @@ function renderInterface() {
   roomHint.textContent = isBookOpen
     ? t(`${currentVolume.titleEn} · Return this book to choose another`, `正在阅读：${currentVolume.titleZh}（放回书架后可选择另一本）`)
     : window.studyRoom?.isAwakened()
-      ? t('Choose an archive on either rack · Open INDEX for the guide', '点击两侧机柜选择档案 · 点击 INDEX 查看导读')
+      ? t('Choose an archive on either rack or tap the tablet for the index', '点击两侧机柜选择档案，或点平板打开索引')
       : t('Choose any book on the shelves · Each area holds a different stage', '点击书架上的任意一本书 · 每个区域对应不同阶段');
   select('navigation').textContent = t(
     'Click page edges  ·  Arrow keys  ·  Mouse wheel  ·  [Esc] Return to shelf',
@@ -630,7 +629,24 @@ function closeBookToShelf() {
 
 function openBookSelector() {
   const selector = select('bookSelector');
+  const cold = window.studyRoom.isAwakened();
   const list = select('bookChoices');
+  const hint = select('archiveGuide');
+  hint.hidden = !cold;
+  select('archiveLanguage').hidden = !cold;
+  if (cold) {
+    select('archiveLanguage').textContent = t('中文', 'EN');
+    select('archiveLanguage').setAttribute('aria-label', t('切换至中文', 'Switch to English'));
+    select('archivePremise').textContent = t(
+      'Each prompt now has a second voice beneath it, written for an imagined AI. If you explored this stage in the study, the archive opens with a prompt you saw there.',
+      '平板上，每条提问下方都出现了一个声音。那是为作品虚构的 AI 独白。如果你在书房读过这个阶段，第一条提问会是你见过的其中一条。');
+    select('archiveInstructions').textContent = t(
+      'Swipe between records. Tap a prompt for its source. Open each of the five archives and return to the racks each time to bring the study back.',
+      '左右轻扫切换记录，点提问查看原文。按任意顺序打开五个档案区，每次读完都返回机柜，书房就会一点点回来。');
+    select('archiveProgress').textContent = t(
+      `Shelves restored · ${cycle.racks.size} / ${cycle.limit}`,
+      `书架已复原 · ${cycle.racks.size} / ${cycle.limit}`);
+  }
   list.replaceChildren();
   for (const vol of window.studyRoom.getVolumes()) {
     const button = create('button', 'book-choice');
@@ -638,7 +654,6 @@ function openBookSelector() {
     button.style.setProperty('--choice-color', vol.color);
     const meta = CHAPTER_META[vol.id - 1];
     if (cycle) {
-      const cold = window.studyRoom.isAwakened();
       const done = cold ? cycle.racks.has(vol.id) : cycle.books.has(vol.key);
       button.classList.toggle('visited', done);
       if (done) button.setAttribute('aria-description', t('Already read', '已读'));
@@ -658,16 +673,24 @@ function openBookSelector() {
     });
     list.append(button);
   }
-  select('bookSelectorTitle').textContent = window.studyRoom.isAwakened() ? t('Archive index','档案索引') : t('Five stages', '五个阶段');
-  select('closeBookSelector').textContent = t('Back to the room', '返回书房');
-  selector.showModal();
+  select('bookSelectorTitle').textContent = cold ? t('Archive index','档案索引') : t('Five stages', '五个阶段');
+  select('closeBookSelector').textContent = cold ? t('Back to the racks', '返回机柜') : t('Back to the study', '回到书房');
+  if (!selector.open) {
+    selector.showModal();
+    selector.scrollTop = 0;
+  }
 }
 
 select('closeBookSelector').onclick = () => select('bookSelector').close();
 select('bookSelector').addEventListener('click', event => {
   if (event.target === select('bookSelector')) select('bookSelector').close();
 });
-deskGuideButton.onclick = () => window.studyRoom.isAwakened() ? openBookSelector() : deskGuide.showModal();
+deskGuideButton.onclick = () => {
+  if (window.studyRoom.isAwakened()) return openBookSelector();
+  select('guideCredits').open = false;
+  deskGuide.showModal();
+  deskGuide.scrollTop = 0;
+};
 select('guideShelves').onclick = () => deskGuide.close();
 select('guideRead').onclick = () => {
   deskGuide.close();
@@ -1184,6 +1207,7 @@ function switchLanguage() {
 }
 select('language').onclick = switchLanguage;
 select('guideLanguage').onclick = switchLanguage;
+select('archiveLanguage').onclick = () => { switchLanguage(); openBookSelector(); };
 
 previous.onclick = () => advance(-1);
 next.onclick = () => advance(1);

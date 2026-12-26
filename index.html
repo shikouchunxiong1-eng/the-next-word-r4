@@ -8,14 +8,14 @@
   <title>THE NEXT WORD ／ 下一句话</title>
   <link rel="stylesheet" href="authorization.css?v=datacenter1">
   <script defer src="verified.js?v=matched-voices1"></script>
-  <link rel="stylesheet" href="cycle/cycle.css?v=ink1">
+  <link rel="stylesheet" href="cycle/cycle.css?v=guide7">
   <link rel="stylesheet" href="tablet.css?v=4">
   <script defer src="cycle/memory.js?v=pearl1"></script>
   <script defer src="audio.js?v=stereo1"></script>
   <script defer src="sprites.js?v=bold6"></script>
-  <script defer src="study.js?v=bold6"></script>
+  <script defer src="study.js?v=guide7"></script>
   <script defer src="cycle/turn.js?v=fold1"></script>
-  <script defer src="authorization.js?v=fold2"></script>
+  <script defer src="authorization.js?v=guide7"></script>
 </head>
 <body>
   <canvas id="studyCanvas"></canvas>
@@ -65,7 +65,15 @@
   </div>
 
   <dialog id="bookSelector" class="book-selector" aria-labelledby="bookSelectorTitle">
-    <h2 id="bookSelectorTitle"></h2>
+    <div class="guide-head">
+      <h2 id="bookSelectorTitle"></h2>
+      <button type="button" id="archiveLanguage" class="guide-language" hidden></button>
+    </div>
+    <div id="archiveGuide" hidden>
+      <p id="archivePremise"></p>
+      <p id="archiveInstructions"></p>
+      <p id="archiveProgress"></p>
+    </div>
     <div id="bookChoices" class="book-choices"></div>
     <button id="closeBookSelector" type="button"></button>
   </dialog>
@@ -77,9 +85,12 @@
         <h1 id="guideTitle" tabindex="-1" autofocus></h1>
         <canvas id="guideBooks" width="106" height="46" aria-hidden="true"></canvas>
         <p class="guide-premise" id="guidePremise"></p>
-        <p class="guide-credit"><span id="guideCreditStart"></span><a href="https://huggingface.co/datasets/allenai/WildChat-1M" target="_blank" rel="noopener noreferrer">WildChat</a><span id="guideCreditEnd"></span> <a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener noreferrer" id="catCredit">Meow &amp; adaptations · Dan Crosby</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.
+        <p class="guide-credit"><span id="guideCreditStart"></span><a href="https://huggingface.co/datasets/allenai/WildChat-1M" target="_blank" rel="noopener noreferrer">WildChat</a><span id="guideCreditEnd"></span></p>
+        <details id="guideCredits"><summary id="guideCreditsTitle"></summary>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener noreferrer" id="catCredit">Meow &amp; adaptations · Dan Crosby</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.
           <br><span id="cyberCreditPrefix">Music</span> <a href="https://commons.wikimedia.org/wiki/File:Alexi_Action_-_I_Am_a_Robot_(Dark_Synthwave).ogg" target="_blank" rel="noopener noreferrer">Alexi Action · I Am a Robot</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · <span id="cyberCreditEdit">converted to MP3</span>.
-        </p>
+          </p>
+        </details>
       </section>
       <section class="guide-leaf guide-instructions" aria-labelledby="guideHow">
         <div class="guide-head">

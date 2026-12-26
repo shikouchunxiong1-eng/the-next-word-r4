@@ -191,3 +191,29 @@
   .leaf-blank { background: #e5d7bb; }
   .mechanical .leaf-blank { background: #cbd7dd; }
 }
+
+/* The guide changes with the room. Keep the archive instructions on the tablet. */
+#guideCredits {
+  font-size: .8rem;
+  line-height: 1.5;
+  color: #5b4a3a;
+  margin-top: .55rem;
+}
+#guideCredits summary { cursor: pointer; font-weight: 600; }
+#guideCredits p { margin: .5rem 0 0; }
+#guideCredits a { color: inherit; }
+#bookSelector .guide-head { margin-bottom: 1rem; }
+#bookSelectorTitle { font: 500 1.85rem/1.15 Georgia, "Songti SC", serif; margin:0; }
+.awakened #bookSelectorTitle { font: 600 1.35rem/1.3 system-ui,sans-serif; color:#91ebdf; }
+#archiveGuide { font: 400 .92rem/1.48 system-ui,sans-serif; color:#d2e4ea; }
+#archiveGuide p { margin:0 0 .8rem; }
+#archiveProgress { color:#91ebdf; font: 500 .82rem/1.4 monospace; }
+#archiveLanguage { color:#91ebdf; }
+#deskGuide .guide-instructions li:last-child { margin-bottom: 0; }
+@media(max-width:620px) {
+  #deskGuide .guide-leaf { padding:16px 20px; }
+  #deskGuide .guide-instructions ol { line-height:1.4; }
+  #deskGuide .guide-head { flex-wrap:wrap; }
+  #deskGuide .guide-actions { gap:7px 14px; }
+  #deskGuide .guide-actions button { font-size:.87rem; }
+}
