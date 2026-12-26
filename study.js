@@ -180,7 +180,7 @@
    if(!lamp&&!cold){screen.fillStyle='#160e2c69';screen.fillRect(0,0,188,282)}
   }
   // Draw the title in half-size pixels even when a reader covers the guide.
-  if(!cold)screen.drawImage(art.title,(small?127:190)+10,(small?218:97)+13,26,3.5)
+  if(!cold)screen.drawImage(art.title,(small?127:190)+11.5,(small?218:97)+10,24,10.5)
  }
  let last=-100
  function animate(t){if(t-last>=65){draw(t);last=t}requestAnimationFrame(animate)}

@@ -181,13 +181,14 @@ make('A3',56,39,()=>{
   if(y===1||y===27)r(x+5,y,end-x-5,1,y===1?'%':'$')
   if(y===28)r(x+4,y,end-x-4,1,'!')
   if(y===3||y===25)r(x+8,y,end-x-11,1,'&')
-  if(y>3&&y<25&&(y<12||y>17)){px(x+7,y,'&');px(end-3,y,'&')}
+  if(y>3&&y<25&&(y<15||y>20)){px(x+7,y,'&');px(end-3,y,'&')}
   if(y===4||y===24){px(x+8,y,'+');px(end-4,y,'+')}
  }
  r(1,0,36,1,'k');r(9,28,32,1,'!');r(11,29,29,1,'l')
  // Gold tooling — the moon above the window and a printer's fleuron
- sprite(18,5,'..++....+.\n.++.......\n.++...+...\n.+++......\n..++++....\n...++.....')
- sprite(18,20,'.....+.....\n.&++&g&++&.\n.....+.....')
+ sprite(19,5,'.++...+.\n++......\n++..+...\n.++++...')
+ sprite(19,22,'...&+&...\n.&&+++&&.')
+
  // Pencil with a pink eraser beside the book
  for(let j=0;j<23;j++){
   const x=45+Math.floor(j/3)
@@ -197,17 +198,26 @@ make('A3',56,39,()=>{
   if(j>=18){px(x+1,7+j,j<20?'h':'t');px(x+2,7+j,j<20?'l':'s')}
  }
 },false)
-// Small lettering uses a double-resolution pixel grid to keep the cover compact.
-const alphabet={
- I:'111/010/010/010/010/010/111',n:'1000/1110/1001/1001/1001',t:'010/010/111/010/010/010/011',
- r:'101/110/100/100/100',o:'0110/1001/1001/1001/0110',d:'0001/0001/0111/1001/1001/1001/0111',
- u:'1001/1001/1001/1001/0111',c:'011/100/100/100/011',i:'1/0/1/1/1/1/1'}
-make('title',52,7,()=>{
- let x=0
- for(const char of 'Introduction'){
-  const glyph=alphabet[char].split('/')
-  glyph.forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit==='1')px(x+i,7-glyph.length+j,'h')}))
-  x+=glyph[0].length+1
+// Two rows of hand-lettered capitals on the half-pixel grid of the cover.
+const capitals={
+ I:'####/####/.##./.##./.##./.##./.##./####/####',
+ N:'##..##/##..##/###.##/###.##/######/##.###/##.###/##..##/##..##',
+ T:'######/######/..##../..##../..##../..##../..##../..##../..##..',
+ R:'#####./######/##..##/##..##/#####./####../##.##./##..##/##..##',
+ O:'.####./######/##..##/##..##/##..##/##..##/##..##/######/.####.',
+ D:'#####./######/##..##/##..##/##..##/##..##/##..##/######/#####.',
+ U:'##..##/##..##/##..##/##..##/##..##/##..##/##..##/######/.####.',
+ C:'.####./######/##..##/##..../##..../##..../##..##/######/.####.'
+}
+make('title',48,21,()=>{
+ for(const [text,y,center] of [['INTRO',0,22],['DUCTION',12,24]]){
+  const letters=[...text].map(char=>capitals[char].split('/'))
+  const width=letters.reduce((w,glyph)=>w+glyph[0].length+1,-1)
+  let x=center-width/2
+  for(const glyph of letters){
+   sprite(x,y,glyph.join('\n').replaceAll('#','h'))
+   x+=glyph[0].length+1
+  }
  }
 },false)
 make('C6',41,25,()=>{
