@@ -34,7 +34,7 @@
    put(cold?'E5':'D5',0,265);put(cold?'E4':'D4',-50,230)
    if(cold)put('E6',7,224)
    else{put('B1',3,220);if(cycle.returned)put('C5',32,216)}
-   put(cold?'C6':'A3',cold?134:122,232)
+   put(cold?'C6':'A3',cold?134:127,cold?232:218)
  }
  const scene=make(288,162),g=scene.getContext('2d'),guide=$('guideBooks').getContext('2d')
  guide.drawImage(art.B4,10,10);guide.drawImage(art.B5,52,18)
@@ -51,7 +51,9 @@
  function layout(){
   const top=document.querySelector('.toolbar').offsetHeight,space=$('musicBar').offsetTop-top
   small=innerWidth/space<1.04
-  const w=canvas.width=small?188:288,h=canvas.height=small?282:162
+  const w=small?188:288,h=small?282:162
+  canvas.width=w*2;canvas.height=h*2
+  screen.scale(2,2)
   screen.imageSmoothingEnabled=false
   const scale=Math.min(innerWidth/w,space/h),dx=(innerWidth-w*scale)/2,dy=top+(space-h*scale)/2
   function place(el,x,y,w,h){
@@ -59,13 +61,14 @@
   }
   place(canvas,0,0,w,h)
   place(cat,small?60:102,small?218:94,62,38)
-  place(intro,small?(cold?134:122):cold?186:187,small?232:109,cold?41:66,26)
+  if(cold)place(intro,small?134:186,small?232:109,41,26)
+  else place(intro,small?127:190,small?218:97,44,38)
   intro.setAttribute('aria-controls',cold?'bookSelector':'deskGuide')
   hover=null;roomBase()
  }
  function identify(e){
   const b=canvas.getBoundingClientRect()
-  let x=Math.floor((e.clientX-b.left)*canvas.width/b.width),y=Math.floor((e.clientY-b.top)*canvas.height/b.height)
+  let x=Math.floor((e.clientX-b.left)*canvas.width/(2*b.width)),y=Math.floor((e.clientY-b.top)*canvas.height/(2*b.height))
   if(small){
    if(y<110)return
    if(cold&&y>=224&&y<247&&x>=7&&x<50){x+=10;y-=124}
@@ -176,6 +179,8 @@
    if(pet)screen.drawImage(scene,116,87,6,11,74,211,6,11)
    if(!lamp&&!cold){screen.fillStyle='#160e2c69';screen.fillRect(0,0,188,282)}
   }
+  // Draw the title in half-size pixels even when a reader covers the guide.
+  if(!cold)screen.drawImage(art.title,(small?127:190)+10,(small?218:97)+13,26,3.5)
  }
  let last=-100
  function animate(t){if(t-last>=65){draw(t);last=t}requestAnimationFrame(animate)}

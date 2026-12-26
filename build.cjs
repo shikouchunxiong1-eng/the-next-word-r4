@@ -45,22 +45,6 @@ function sheet(keys,name,w=64,h=48,cols=3,scale=6){
  keys.forEach((k,i)=>{let obj=objects[k],x=(i%cols)*w,y=Math.floor(i/cols)*h;r(x,y,w,h,(i+Math.floor(i/cols))%2===0?'L':'b');paste(obj,x+Math.floor((w-obj.w)/2),y+Math.floor((h-obj.h)/2))})
  exportPNG(name,c,scale)
 }
-function guide(cold=false){
- for(let i=0;i<16;i++){
- const x=1+Math.floor(i/3),y=2+i
- r(x,y,27,1,cold?'A':'m')
- r(x+2,y,24,1,cold?'B':'n')
- if(i===0||i===15)r(x+1,y,26,1,cold?'D':'i')
- if(i===2||i===13)r(x+4,y,19,1,cold?'I':'l')
- if(i>1&&i<14){px(x+4,y,cold?'I':'l');px(x+22,y,cold?'I':'l')}
- }
- r(7,18,26,4,cold?'A':'m');r(10,18,22,2,cold?'D':'w')
- r(11,20,20,1,cold?'B':'l');r(24,19,3,4,cold?'I':'s');px(25,22,cold?'A':'m')
- let h=cold?'K':'g';r(16,6,1,7,h);r(13,9,7,1,h);r(15,8,3,3,h);px(16,9,cold?'H':'e')
- if(!cold){line(31,5,36,16,'v');line(32,5,37,16,'f');line(33,6,37,15,'e');r(31,4,2,2,'w');px(31,3,'k');r(36,16,2,2,'t')}
-}
-make('A3',39,24,()=>guide())
-make('C6',34,24,()=>guide(true))
 make('A4',20,25,()=>{sprite(1,1,`
 .......l
 ......l
@@ -174,36 +158,58 @@ make('C4',47,26,()=>{
 })
 make('C5',15,12,()=>{r(1,1,12,6,'E');r(1,1,12,2,'F');r(1,5,12,3,'C');r(5,6,4,4,'A');r(9,3,3,1,'I');px(11,3,'K');r(11,6,3,5,'D');r(6,9,2,1,'I')})
 let rand=1;function rnd(n){rand=(rand*16807)%2147483647;return rand%n}
-// Original pixel designs for the third art pass.
-const abc={
- I:'111/010/010/010/111', N:'1001/1101/1011/1001/1001', T:'111/010/010/010/010',R:'110/101/110/101/101', O:'111/101/101/101/111', D:'110/101/101/101/110', U:'101/101/101/101/111', C:'111/100/100/100/111',
- n:'000/110/101/101/101',t:'010/111/010/010/011',r:'000/101/110/100/100',o:'000/111/101/101/111',d:'001/001/111/101/111',u:'000/101/101/101/111',c:'000/111/100/100/111',i:'1/0/1/1/1'
-}
-function word(x,y,text,color){
- for(const char of text){
- const glyph=abc[char].split('/')
- glyph.forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit=='1')px(x+i,y+j,color)}))
- x+=1+glyph[0].length
+// A clothbound guide, shortened in perspective toward the far edge of the desk.
+Object.assign(p,{'!':'113139','@':'194541','#':'235b4e','$':'36715a','%':'57906b','&':'c59351','*':'885638','+':'e9c67a','~':'6c3930'})
+make('A3',56,39,()=>{
+ // Shadow, bottom board, curved spine, exposed text block
+ r(8,31,39,5,'~');r(10,36,34,1,'~')
+ r(4,25,39,9,'k');r(6,33,37,2,'k')
+ r(6,31,36,3,'!');r(7,33,34,1,'#')
+ r(10,28,31,5,'*');r(11,29,29,3,'w')
+ r(12,29,27,1,'h');r(13,31,8,1,'+');r(25,31,12,1,'l')
+ r(12,32,11,1,'l');r(33,32,7,1,'&')
+ r(6,27,4,6,'@');r(6,28,2,4,'#');r(9,29,2,4,'!')
+ // Narrow silk bookmark
+ r(30,31,4,7,'r');r(30,31,3,5,'s');r(30,32,1,4,'t');px(31,37,'~');px(32,37,'~')
+ // The binding rolls gently into the front board.
+ for(let y=1;y<=28;y++){
+  const x=1+Math.floor(y/7),end=36+Math.floor(y/5)
+  r(x-1,y,end-x+3,1,'k');r(x,y,end-x+1,1,'!')
+  r(x+1,y,3,1,'#');r(x+1,y,1,1,'$')
+  r(x+5,y,end-x-5,1,'#');px(x+5,y,'$')
+  if([4,6,23,25].includes(y)){r(x,y,4,1,'&');px(x+1,y,'+')}
+  if(y===1||y===27)r(x+5,y,end-x-5,1,y===1?'%':'$')
+  if(y===28)r(x+4,y,end-x-4,1,'!')
+  if(y===3||y===25)r(x+8,y,end-x-11,1,'&')
+  if(y>3&&y<25&&(y<12||y>17)){px(x+7,y,'&');px(end-3,y,'&')}
+  if(y===4||y===24){px(x+8,y,'+');px(end-4,y,'+')}
  }
- return x-1
-}
-make('A3',66,25,()=>{
- // A single unbroken title on linen, with an unobstructed border.
- r(4,18,56,5,'m');r(8,19,50,3,'l');r(8,19,49,2,'w')
- for(let y=1;y<=18;y++){
-  let x=1+Math.floor(y/5)
-  r(x,y,56,1,'m');r(x+3,y,52,1,'n')
-  if(y==1||y==17)r(x+2,y,53,1,'i')
-  if(y===3||y===15)r(x+5,y,48,1,'l')
-  if(y===2||y===16){px(x+5,y,'f');px(x+53,y,'f')}
+ r(1,0,36,1,'k');r(9,28,32,1,'!');r(11,29,29,1,'l')
+ // Gold tooling — the moon above the window and a printer's fleuron
+ sprite(18,5,'..++....+.\n.++.......\n.++...+...\n.+++......\n..++++....\n...++.....')
+ sprite(18,20,'.....+.....\n.&++&g&++&.\n.....+.....')
+ // Pencil with a pink eraser beside the book
+ for(let j=0;j<23;j++){
+  const x=45+Math.floor(j/3)
+  r(x+1,8+j,4,1,'~')
+  if(j<4){r(x+1,7+j,1+j%2,1,j<2?'k':'w');continue}
+  r(x,7+j,4,1,'a');px(x+1,7+j,'f');px(x+2,7+j,'d')
+  if(j>=18){px(x+1,7+j,j<20?'h':'t');px(x+2,7+j,j<20?'l':'s')}
  }
- r(3,4,3,1,'l');r(5,14,3,1,'l');r(5,16,3,1,'l')
- word(7,7,'INTRODUCTION','h')
- 
- r(40,20,3,4,'s');px(41,23,'k')
- for(let i=0;i<14;i++){let x=59+Math.floor(i/3);r(x,i+5,3,1,'v');px(x,i+5,i>11?'t':'f');px(x+1,i+5,i>11?'s':'e')}
- r(59,4,2,2,'w');px(59,3,'k');r(62,16,3,1,'O')
-})
+},false)
+// Small lettering uses a double-resolution pixel grid to keep the cover compact.
+const alphabet={
+ I:'111/010/010/010/010/010/111',n:'1000/1110/1001/1001/1001',t:'010/010/111/010/010/010/011',
+ r:'101/110/100/100/100',o:'0110/1001/1001/1001/0110',d:'0001/0001/0111/1001/1001/1001/0111',
+ u:'1001/1001/1001/1001/0111',c:'011/100/100/100/011',i:'1/0/1/1/1/1/1'}
+make('title',52,7,()=>{
+ let x=0
+ for(const char of 'Introduction'){
+  const glyph=alphabet[char].split('/')
+  glyph.forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit==='1')px(x+i,7-glyph.length+j,'h')}))
+  x+=glyph[0].length+1
+ }
+},false)
 make('C6',41,25,()=>{
  for(let y=1;y<=23;y++){
  let x=1+Math.floor(y/6),w=36
@@ -427,7 +433,7 @@ function room(id,cold,returned,mini){
  for(let x of [75,153]){r(x,110,30,8,'A');r(x+2,111,26,6,'B');for(let i=0;i<6;i++){r(x+5+i*4,113,2,1,'H');r(x+4+i*4,115,2,1,i%3===1?'I':'C')}}
  }
  dot(137,127,23,2,cold?'A':'c')
- paste(objects[cold?'C6':'A3'],cold?186:187,cold?109:110)
+ paste(objects[cold?'C6':'A3'],cold?186:190,cold?109:97)
  },false)
 }
 room('winter',false,false,false)
@@ -480,28 +486,39 @@ function nap(mode,frame){
   px(27,34,back&&!pet?'J':'K');if(metal){r(49,34,8,1,'J');r(53,32,3,1,'H')}
  }
  const oval=(x,y,w,h,c)=>{dot(x,y,w,h,ink);dot(x,y,w-1,h-1,c)}
- oval(35,18-lift,20,10+lift,fur)
- dot(35,24,14,3,cream)
- for(let [x,h] of [[27,7],[33,9],[39,7],[45,5]]){
-  for(let j=0;j<h;j++)r(x+(x<35?1:-1)*Math.floor(j/3),10+j-lift+(x>40?1:0),j<3?3:j<6?2:1,1,shade)
+ // A high curved back, round flank and paws tucked into the bib.
+ const top=5-lift
+ oval(32,17,18,17-top,fur)
+ dot(31,24,13,4,cream)
+ for(const [x,height,offset] of [[26,6,1],[31,9,1],[37,7,1],[42,5,3]]){
+   for(let j=0;j<height;j++){
+     const dx=Math.floor(j/3)*(x<32?1:-1)
+     r(x+dx,top+offset+j,j<2?3:j<5?2:1,1,shade)
+   }
  }
- line(30,10-lift,36,10-lift,cream)
- oval(46,21,10,7,fur)
- for(let j=0;j<3;j++){let x=39+j*2,y=20+j*2;line(x,y,x+4,y-3,shade);r(x+4,y-3,4,1,shade)}
- if(metal){r(43,17,7,6,'C');r(44,18,5,4,'A');r(45,19,3,1,'J');px(45,20,'I')}
- // tucked hind and front paws
- oval(40,27,5,2,cream);r(42,25,4,1,fur)
- oval(23,24,9,4,fur);line(28,22,29,25,shade);line(24,23,25,26,shade)
- for(let x of [8,16]){oval(x,26,4,3,cream);px(x-1,27,shade);px(x+1,27,shade)}
- // Curled tail with striped tip
- let tail=[[51,15],[54,17],[55,20],[55,23],[54,25],[52,27],[49,28],[46,29],[43,30],[40,30],[37,31],[34,31],[31,31]]
+ r(29,top+1,3,1,cream);r(34,top+1,3,1,cream)
+ oval(41,20,10,9,fur)
+ for(let j=0;j<3;j++){
+   let x=33+j*2,y=19+j*3
+   line(x,y,x+5,y-4,shade);r(x+5,y-4,4,1,shade)
+   line(x+1,y,x+5,y-3,shade)
+ }
+ if(metal){r(38,16,7,6,'C');r(39,17,5,4,'A');r(40,18,3,1,'J');px(40,19,'I')}
+ oval(36,27,5,2,cream);r(38,25,4,1,fur)
+ oval(24,23,8,6,fur);line(27,21,29,25,shade);line(24,22,26,26,shade)
+ for(let x of [10,18]){oval(x,26,4,3,cream);px(x-1,27,shade);px(x+1,27,shade)}
+ // Tail sweeps in against the belly, then flicks up when petted.
+ const tail=[[47,14],[49,16],[50,19],[50,22],[49,24],[47,26],[44,28],[41,29],[38,30],[35,30],[32,31],[29,31],[26,31]]
  if(pet){tail[11][1]--;tail[12][1]-=2}
  tail.forEach(([x,y])=>dot(x,y,4,3,ink))
  tail.forEach(([x,y],i)=>{dot(x,y,3,2,fur);if(i>5)r(x-1,y+2,3,1,deep)})
- for(let [x,y] of [[34,31],[42,30],[50,28],[54,22]]){if(y===22){r(x-1,y,5,2,shade)}else{line(x-1,y-2,x+1,y+1,shade);line(x,y-2,x+2,y+1,shade)}}
- if(metal){r(34,30,2,3,'J');r(45,28,2,4,'C')}
+ for(let [x,y] of [[29,pet?30:31],[37,30],[45,28],[49,21]]){
+   if(y===21)r(x-1,y,5,2,shade)
+   else{line(x-1,y-2,x+1,y+1,shade);line(x,y-2,x+2,y+1,shade)}
+ }
+ if(metal){r(29,pet?29:30,2,3,'J');r(40,28,2,4,'C')}
  // The closed crescents do not open when stroked.
- let y=2-(pet?2:0),x=1
+ let y=2-(pet?2:0),x=3
  const mask={'1':'A','2':'E','3':'C','4':'H','5':'F','6':'I','7':'K'}
  sprite(x,y,face.map(row=>metal?row.replace(/[1-7]/g,c=>mask[c]):row).join('\n'))
  if(metal){
@@ -512,13 +529,13 @@ function nap(mode,frame){
   r(x+13,y+17,2,1,'I')
   r(x+9,y+8,2,2,'J')
  }else{
-  r(2,y+17,5,1,cream);line(3,y+20,6,y+19,cream)
-  r(24,y+14,5,1,cream);line(24,y+16,27,y+16,cream)
-  if(pet)r(14,y+19,2,1,'7')
+  r(x+1,y+17,5,1,cream);line(x+2,y+20,x+5,y+19,cream)
+  r(x+23,y+14,5,1,cream);line(x+23,y+16,x+26,y+16,cream)
+  if(pet)r(x+13,y+19,2,1,'7')
  }
  },false)
 }
 for(const key of ['nap','unit','home'])for(let i=0;i<3;i++)nap(key,i)
 sheet(['nap0','unit1','home2'],'cats',68,44,3,7)
-const keys=['winter','archive','alt','D2','E2','B2','B4','B5','D1','E1','D3','right','E3','rcold','A2','A4','A5','B1','B3','C5','C4b','E6','D4','E4','D5','E5','A3','C6',...Object.keys(objects).filter(k=>/^(nap|unit|home)/.test(k))]
+const keys=['winter','archive','alt','D2','E2','B2','B4','B5','D1','E1','D3','right','E3','rcold','A2','A4','A5','B1','B3','C5','C4b','E6','D4','E4','D5','E5','A3','title','C6',...Object.keys(objects).filter(k=>/^(nap|unit|home)/.test(k))]
 fs.writeFileSync('sprites.js','window.pixelArt='+JSON.stringify({spines,palette:p,sprites:Object.fromEntries(keys.map(k=>[k,objects[k].rows.map(row=>row.join(''))]))})+';')
