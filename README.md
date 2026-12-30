@@ -1,6 +1,6 @@
-# THE NEXT WORD · R4
+# The Room Remembers ／ 房间记得
 
-An interactive reading room about what happens when we let AI find the words for us.
+An interactive reading room about our reliance on AI. The room remembers the pages you open. When the shelves return, what has stayed behind?
 
 [Enter the room](https://shikouchunxiong1-eng.github.io/the-next-word-r4/)
 

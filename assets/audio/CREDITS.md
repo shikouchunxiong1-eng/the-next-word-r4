@@ -12,4 +12,4 @@ The music bar links the four borrowed tracks to their Wikimedia Commons sources.
 
 The first three tracks are synthesized in the browser.
 
-“A Light Left On” / “留着的灯” was composed and synthesized for the loop edition of THE NEXT WORD with assistance from OpenAI Codex. This one-minute piece uses no external samples. The two high notes recall the porcelain cat’s call. The last pair comes half a beat late.
+“A Light Left On” / “留着的灯” was composed and synthesized for The Room Remembers with assistance from OpenAI Codex. This one-minute piece uses no external samples. The two high notes recall the porcelain cat’s call. The last pair comes half a beat late.

@@ -5,17 +5,18 @@
   <link rel="icon" href="cycle/mark.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1e1615">
-  <title>THE NEXT WORD ／ 下一句话</title>
+  <meta name="description" content="Explore a reading room that remembers what you read. An interactive collection of human requests to AI, in English and Chinese.">
+  <title>THE ROOM REMEMBERS ／ 房间记得</title>
   <link rel="stylesheet" href="authorization.css?v=datacenter1">
   <script defer src="verified.js?v=matched-voices1"></script>
-  <link rel="stylesheet" href="cycle/cycle.css?v=guide7">
+  <link rel="stylesheet" href="cycle/cycle.css?v=room8">
   <link rel="stylesheet" href="tablet.css?v=4">
   <script defer src="cycle/memory.js?v=pearl1"></script>
   <script defer src="audio.js?v=stereo1"></script>
   <script defer src="sprites.js?v=bold6"></script>
   <script defer src="study.js?v=guide7"></script>
   <script defer src="cycle/turn.js?v=fold1"></script>
-  <script defer src="authorization.js?v=guide7"></script>
+  <script defer src="authorization.js?v=room8"></script>
 </head>
 <body>
   <canvas id="studyCanvas"></canvas>
@@ -24,7 +25,7 @@
   <div id="paper">
     <header class="toolbar">
       <div class="brand-left">
-        <span class="brand">THE NEXT WORD <span>／下一句话</span></span>
+        <span class="brand"><b id="brandName">THE ROOM REMEMBERS</b><span id="brandTranslation">／房间记得</span></span>
         <button id="returnShelfBtn" class="shelf-return-btn" type="button" hidden></button>
         <span id="roomHint" class="room-hint"></span>
       </div>
@@ -43,7 +44,7 @@
           <article class="sheet" id="sheet">
             <header class="page-header"><span id="pageSection" tabindex="-1"></span><span id="pageNumber"></span></header>
             <div id="pageBody" class="page-body"></div>
-            <footer class="page-footer"><span id="footBrand">THE NEXT WORD</span><span id="footNumber"></span></footer>
+            <footer class="page-footer"><span id="footBrand">THE ROOM REMEMBERS</span><span id="footNumber"></span></footer>
           </article>
         </div>
         <button id="previous" class="turn-area previous" type="button" aria-label="Previous page"><span>‹</span></button>
