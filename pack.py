@@ -17,4 +17,4 @@ page=Path('index.html').read_text().replace('cycle/mark.svg',uri('cycle/mark.svg
 page=re.sub('<script defer src="([^"?]+)\\?[^"]+"></script>',script,page)
 page=re.sub('<link rel="stylesheet" href="([^"?]+)\\?[^"]+">',lambda m:'<style>'+Path(m[1]).read_text()+'</style>',page)
 page=page.replace("</body>","\n".join(scripts)+"</body>")
-Path('../The-Room-Remembers.html').write_text(page)
+Path('../The-Next-Word-R4.html').write_text(page)

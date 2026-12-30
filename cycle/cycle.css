@@ -217,15 +217,3 @@
   #deskGuide .guide-actions { gap:7px 14px; }
   #deskGuide .guide-actions button { font-size:.87rem; }
 }
-
-/* Leave room for the language and return controls beside the longer title. */
-#brandName { font-weight: inherit; }
-#guideTitle { text-wrap: balance; }
-@media (min-width:621px) and (max-width:780px) {
-  #guideTitle { font-size: 2.4rem; }
-}
-@media (max-width:430px) {
-  .toolbar .brand { font-size: clamp(.66rem, 3.3vw, .87rem); }
-  .toolbar .shelf-return-btn { padding-inline: 6px; font-size: .68rem; }
-  .toolbar .brand-left { gap: 6px; }
-}

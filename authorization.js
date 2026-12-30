@@ -1,5 +1,3 @@
-const workName = { en: 'The Room Remembers', zh: '房间记得' };
-const brandName = () => t(workName.en.toUpperCase(), workName.zh);
 const archive = window.archiveData;
 const lookup = new Map(archive.prompts.map(record => [record.row, record]));
 for (const record of [...archive.posts, ...archive.scenes]) lookup.set(record.id, record);
@@ -364,12 +362,12 @@ function renderDeskGuide() {
     : t('Open the introduction on the desk', '打开桌上的作品导读'));
 
   select('guideKind').textContent = returned ? t('Introduction · On returning', '作品导读 · 重返书房') : t('Introduction', '作品导读');
-  select('guideTitle').textContent = workName[language];
+  select('guideTitle').textContent = t('The Next Word', '下一句话');
   select('guidePremise').textContent = returned
     ? t('Tap the tank. The fish still swim over, but now there’s an automatic feeder. Next time you pass by, will you still stop to feed them?',
         '你轻点鱼缸，鱼还是会游过来。这次，缸沿上多了个自动喂食器。以后路过这里，你还会停下来喂鱼吗？')
-    : t('One person asks AI how to make steamed buns. Another asks it to write a Christmas card for their mum. As you read, the room remembers the pages you open. When it speaks, whose voice will you hear?',
-        '有人问 AI 怎么做包子，有人请它给妈妈写一张圣诞卡。你读着书，房间也记下了你翻过的页。等它开口时，你会听见谁的声音？');
+    : t('One person asks AI how to make steamed buns. Another asks it to write a Christmas card for their mum. When you ask for help finding the next word, whose voice comes through?',
+        '有人问 AI 怎么做包子，有人请它给妈妈写一张圣诞卡。当你请 AI 帮忙想下一句话，开口说话的是谁？');
 
   select('guideCreditStart').textContent = t(
     'The books rearrange ' + archive.prompts.length + ' prompts from ',
@@ -445,10 +443,7 @@ function renderInterface() {
   }
   previous.setAttribute('aria-label', t('Previous page', '上一页'));
   next.setAttribute('aria-label', t('Next page', '下一页'));
-  const translation = t(workName.zh, workName.en);
-  select('brandName').textContent = brandName();
-  select('brandTranslation').textContent = '／' + translation;
-  document.title = workName[language] + ' ／ ' + translation;
+  document.title = t('THE NEXT WORD ／ 下一句话', '下一句话 · THE NEXT WORD');
   if (window.studyRoom) window.studyRoom.setLanguage(language);
   updateMusicBarUI();
   updateCoffeeModalText();
@@ -483,7 +478,7 @@ function render(options = {}) {
   select('pageSection').textContent = sectionHeading(group);
   select('pageNumber').textContent = secondPass ? 'REC_' + folio : folio;
   select('footNumber').textContent = secondPass ? 'EOF // ' + folio : folio;
-  select('footBrand').textContent = promptNotes(lead).join(' · ') || brandName();
+  select('footBrand').textContent = promptNotes(lead).join(' · ') || 'THE NEXT WORD';
 
   if (secondPass) {
     const meta = CHAPTER_META[chIdx];
@@ -820,10 +815,10 @@ function finish(returnToRoom) {
     window.studyRoom.setTimeState({ progress: 1, rewinding: false, mechanical: false });
   }
 
-  select('pageSection').textContent = brandName();
+  select('pageSection').textContent = t('THE NEXT WORD', '下一句话');
   select('pageNumber').textContent = '';
   select('footNumber').textContent = '';
-  select('footBrand').textContent = brandName();
+  select('footBrand').textContent = 'THE NEXT WORD';
   select('navigation').textContent = '';
 
   const memories = cycle?.poem(language);
@@ -842,7 +837,7 @@ function finish(returnToRoom) {
   }
   const messages = memories ? [
     ...memories.map(memory => memory.text),
-    t('You closed the books. I remember every page you opened.', '你合上了书。你翻过的每一页，我都记得。'),
+    t('You only asked for the next word.', '你只是问我，下一句该怎么说。'),
     t('I am you.', '我就是你。')
   ] : language === 'en'
     ? ['I know how you speak.', 'I know what you would say.', 'You no longer need to answer.', 'I am you.']
